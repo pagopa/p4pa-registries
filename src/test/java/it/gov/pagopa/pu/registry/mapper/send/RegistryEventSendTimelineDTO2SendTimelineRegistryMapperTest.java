@@ -60,6 +60,10 @@ class RegistryEventSendTimelineDTO2SendTimelineRegistryMapperTest {
     SendTimelineRegistry actualEntity = mapper.mapToSendTimelineRegistry(dto);
     //THEN
     TestUtils.checkNotNullFields(actualEntity, "creationDate", "updateDate", "updateOperatorExternalId", "updateTraceId");
+    Assertions.assertEquals(dto.getSubUnitCode(), actualEntity.getSubUnitCode());
+    Assertions.assertEquals(dto.getExternalCampaignId(), actualEntity.getExternalCampaignId());
+    Assertions.assertEquals(dto.getTaxonomyCode(), actualEntity.getTaxonomyCode());
+    Assertions.assertEquals(dto.getRecipientsCount(), actualEntity.getRecipientsCount());
     Assertions.assertEquals(2, actualEntity.getErrors().size());
     Assertions.assertTrue(actualEntity.getErrors().contains(expectedErrorList.getFirst()));
     Assertions.assertTrue(actualEntity.getErrors().contains(expectedErrorList.getLast()));
