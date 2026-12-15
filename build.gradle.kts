@@ -93,7 +93,6 @@ dependencies {
   implementation("org.springframework.boot:spring-boot-starter-data-mongodb")
   implementation("org.springframework.boot:spring-boot-starter-hateoas")
   implementation("org.springframework.boot:spring-boot-starter-data-rest")
-  implementation("org.springframework.boot:spring-boot-starter-validation")
   implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:$springDocOpenApiVersion")
   implementation("org.springframework.cloud:spring-cloud-starter-stream-kafka") {
     exclude(group = "org.apache.kafka", module = "kafka-clients")
@@ -110,7 +109,6 @@ dependencies {
   implementation("org.apache.kafka:kafka-clients:$kafkaClientVersion") {
     exclude(group = "org.xerial.snappy", module = "snappy-java")
   }
-  implementation ("org.apache.commons:commons-lang3:$commonsLang3Version")
   implementation("io.micrometer:micrometer-tracing-bridge-otel:$micrometerOtelBridgeVersion")
   implementation("io.micrometer:micrometer-registry-prometheus:$micrometerPrometheusVersion")
   implementation("org.openapitools:jackson-databind-nullable:$openApiToolsVersion")
