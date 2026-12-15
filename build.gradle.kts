@@ -70,7 +70,6 @@ val kafkaAppender = "0.2.0-RC2"
 val kafkaClientVersion = "4.4.0"
 val bouncycastleVersion = "1.87"
 val podamVersion = "8.0.2.RELEASE"
-val commonsLang3Version = "3.22.0"
 
 val springCloudDepsVersion = "2026.0.0"
 
@@ -95,9 +94,7 @@ dependencies {
   implementation("org.springframework.boot:spring-boot-starter-hateoas")
   implementation("org.springframework.boot:spring-boot-starter-data-rest")
   implementation("org.springframework.boot:spring-boot-starter-validation")
-  implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:$springDocOpenApiVersion") {
-    exclude(group = "org.apache.commons", module = "commons-lang3")
-  }
+  implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:$springDocOpenApiVersion")
   implementation("org.springframework.cloud:spring-cloud-starter-stream-kafka") {
     exclude(group = "org.apache.kafka", module = "kafka-clients")
   }
