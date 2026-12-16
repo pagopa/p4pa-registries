@@ -102,6 +102,7 @@ dependencies {
   implementation("io.github.springwolf:springwolf-web:$springWolfUiAsyncApiVersion")
   implementation("io.github.springwolf:springwolf-cloud-stream:$springWolfAsyncApiVersion")
   implementation("io.github.springwolf:springwolf-kafka:$springWolfAsyncApiVersion") {
+    exclude(group = "org.springframework.boot", module = "spring-boot-dependencies")
     exclude(group = "org.apache.kafka", module = "kafka-clients")
   }
   implementation("com.github.danielwegener:logback-kafka-appender:$kafkaAppender") {
