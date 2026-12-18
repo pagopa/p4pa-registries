@@ -288,5 +288,5 @@ tasks.register<GenerateTask>("openApiGenerateWORKFLOWHUB") {
       "additionalModelTypeAnnotations" to "@lombok.SuperBuilder(toBuilder = true)"
     )
   )
-  library.set("resttemplate")
+  library.set("restclient")
 }
