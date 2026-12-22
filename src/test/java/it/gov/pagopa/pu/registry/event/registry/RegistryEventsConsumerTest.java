@@ -1,7 +1,5 @@
 package it.gov.pagopa.pu.registry.event.registry;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import it.gov.pagopa.pu.registry.config.json.JsonConfig;
 import it.gov.pagopa.pu.registry.dto.RegistryEventPagoPaDTO;
 import it.gov.pagopa.pu.registry.dto.RegistryEventSendTimelineDTO;
@@ -22,6 +20,7 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
+import tools.jackson.databind.ObjectMapper;
 
 import java.util.UUID;
 
@@ -31,7 +30,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 @ExtendWith(MockitoExtension.class)
 class RegistryEventsConsumerTest {
 
-  private final ObjectMapper objectMapper = new JsonConfig().objectMapper();
+  private final ObjectMapper objectMapper = new JsonConfig().objectMapperJackson3();
 
   @Mock
   private PagoPaRegistryService pagoPaRegistryService;
@@ -61,7 +60,7 @@ class RegistryEventsConsumerTest {
   }
 
   @Test
-  void whenAcceptPagoPaRegistryEventThenPagoPaRegistryServiceIsCalled() throws JsonProcessingException {
+  void whenAcceptPagoPaRegistryEventThenPagoPaRegistryServiceIsCalled() {
     // Given
     RegistryEventPagoPaDTO pagoPaEventDTO = new RegistryEventPagoPaDTO();
     pagoPaEventDTO.setRegistryId(UUID.randomUUID().toString());
@@ -95,7 +94,7 @@ class RegistryEventsConsumerTest {
   }
 
   @Test
-  void whenAcceptSilRegistryEventThenSilRegistryServiceIsCalled() throws JsonProcessingException {
+  void whenAcceptSilRegistryEventThenSilRegistryServiceIsCalled() {
     // Given
     RegistryEventSilDTO silEventDTO = new RegistryEventSilDTO();
     silEventDTO.setRegistryId(UUID.randomUUID().toString());
@@ -129,7 +128,7 @@ class RegistryEventsConsumerTest {
   }
 
   @Test
-  void whenAcceptSendTimelineRegistryEventThenSendTimelineRegistryServiceIsCalled() throws JsonProcessingException {
+  void whenAcceptSendTimelineRegistryEventThenSendTimelineRegistryServiceIsCalled() {
     // Given
     RegistryEventSendTimelineDTO sendTimelineEventDTO = new RegistryEventSendTimelineDTO();
     sendTimelineEventDTO.setRegistryId(UUID.randomUUID().toString());
@@ -190,7 +189,7 @@ class RegistryEventsConsumerTest {
   }
 
   @Test
-  void whenPagoPaRegistryServiceThrowsErrorThenItDoesntFail() throws JsonProcessingException {
+  void whenPagoPaRegistryServiceThrowsErrorThenItDoesntFail() {
     // Given
     RegistryEventPagoPaDTO pagoPaEventDTO = new RegistryEventPagoPaDTO();
     pagoPaEventDTO.setRegistryId(UUID.randomUUID().toString());
