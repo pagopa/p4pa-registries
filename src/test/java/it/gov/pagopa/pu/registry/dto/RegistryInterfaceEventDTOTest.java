@@ -1,13 +1,12 @@
 package it.gov.pagopa.pu.registry.dto;
 
 import com.fasterxml.jackson.annotation.JsonSubTypes;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import it.gov.pagopa.pu.registry.config.json.JsonConfig;
 import it.gov.pagopa.pu.registry.enums.*;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.platform.commons.util.StringUtils;
+import tools.jackson.databind.ObjectMapper;
 
 import java.time.OffsetDateTime;
 import java.util.Arrays;
@@ -24,7 +23,7 @@ class RegistryInterfaceEventDTOTest {
     Map.entry(RegistryType.REGISTRY_SEND.name(), RegistryEventSendTimelineDTO.class)
   );
 
-  private final ObjectMapper objectMapper = new JsonConfig().objectMapper();
+  private final ObjectMapper objectMapper = new JsonConfig().objectMapperJackson3();
 
   @Test
   void testSubTypesConfig() {
@@ -53,7 +52,7 @@ class RegistryInterfaceEventDTOTest {
   }
 
   @Test
-  void testSerializationPagoPa() throws JsonProcessingException {
+  void testSerializationPagoPa() {
     RegistryEventPagoPaDTO expectedEvent = RegistryEventPagoPaDTO.builder()
       .registryId("registry123")
       .registryOrigin("test-origin")
@@ -86,7 +85,7 @@ class RegistryInterfaceEventDTOTest {
   }
 
   @Test
-  void testSerializationSil() throws JsonProcessingException {
+  void testSerializationSil() {
     RegistryEventSilDTO expectedEvent = RegistryEventSilDTO.builder()
       .registryId("registry456")
       .registryOrigin("sil-origin")
@@ -113,7 +112,7 @@ class RegistryInterfaceEventDTOTest {
   }
 
   @Test
-  void testSerializationSendTimeline() throws JsonProcessingException {
+  void testSerializationSendTimeline() {
     RegistryEventSendTimelineDTO expectedEvent = RegistryEventSendTimelineDTO.builder()
       .registryId("registry456")
       .registryOrigin("send-origin")
@@ -145,7 +144,7 @@ class RegistryInterfaceEventDTOTest {
   }
 
   @Test
-  void testDeserializationByEventType() throws JsonProcessingException {
+  void testDeserializationByEventType() {
     for (Map.Entry<String, Class<? extends RegistryInterfaceEventDTO>> entry : enum2ExpectedModel.entrySet()) {
       Class<? extends RegistryInterfaceEventDTO> expectedClass = entry.getValue();
 
@@ -214,7 +213,7 @@ class RegistryInterfaceEventDTOTest {
   }
 
   @Test
-  void testPagoPaRequiredFields() throws JsonProcessingException {
+  void testPagoPaRequiredFields() {
     RegistryEventPagoPaDTO event = RegistryEventPagoPaDTO.builder()
       .registryId("registry123")
       .registryType(RegistryType.REGISTRY_PAGOPA)
@@ -238,7 +237,7 @@ class RegistryInterfaceEventDTOTest {
   }
 
   @Test
-  void testSilRequiredFields() throws JsonProcessingException {
+  void testSilRequiredFields() {
     RegistryEventSilDTO event = RegistryEventSilDTO.builder()
       .registryId("registry456")
       .registryType(RegistryType.REGISTRY_SIL)
@@ -262,7 +261,7 @@ class RegistryInterfaceEventDTOTest {
   }
 
   @Test
-  void testSendTimelineRequiredFields() throws JsonProcessingException {
+  void testSendTimelineRequiredFields() {
     RegistryEventSendTimelineDTO event = RegistryEventSendTimelineDTO.builder()
       .registryId("registry456")
       .registryType(RegistryType.REGISTRY_SEND)
@@ -295,7 +294,7 @@ class RegistryInterfaceEventDTOTest {
   }
 
   @Test
-  void testPagoPaOptionalFields() throws JsonProcessingException {
+  void testPagoPaOptionalFields() {
     RegistryEventPagoPaDTO event = RegistryEventPagoPaDTO.builder()
       .registryId("registry123")
       .registryOrigin("origin")
@@ -330,7 +329,7 @@ class RegistryInterfaceEventDTOTest {
   }
 
   @Test
-  void testSilOptionalFields() throws JsonProcessingException {
+  void testSilOptionalFields() {
     RegistryEventSilDTO event = RegistryEventSilDTO.builder()
       .registryId("registry456")
       .registryOrigin("sil-origin")
@@ -358,7 +357,7 @@ class RegistryInterfaceEventDTOTest {
   }
 
   @Test
-  void testSendTimelineOptionalFields() throws JsonProcessingException {
+  void testSendTimelineOptionalFields() {
     RegistryEventSendTimelineDTO event = RegistryEventSendTimelineDTO.builder()
       .registryId("registry456")
       .registryOrigin("send-origin")
